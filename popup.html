@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tab Group Manager</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="24" height="24" />
+    <h1>Tab Manager</h1>
+  </header>
+
+  <section class="stats">
+    <div class="stat">
+      <span class="stat-value" id="tabCount">—</span>
+      <span class="stat-label">вкладок</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="groupCount">—</span>
+      <span class="stat-label">групп</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="closedToday">—</span>
+      <span class="stat-label">закрыто сегодня</span>
+    </div>
+  </section>
+
+  <section class="setting-row">
+    <label class="switch-label">
+      <input type="checkbox" id="autoGroupToggle" />
+      <span>Автогруппировка по домену</span>
+    </label>
+  </section>
+
+  <section class="setting-row">
+    <label class="switch-label">
+      <input type="checkbox" id="autoCloseToggle" />
+      <span>Автозакрытие неактивных вкладок</span>
+    </label>
+  </section>
+
+  <section class="setting-row indent" id="inactivityRow">
+    <label for="inactivityHours">Закрывать через (часов):</label>
+    <input type="number" id="inactivityHours" min="1" max="720" />
+  </section>
+
+  <section class="setting-row indent" id="excludedRow">
+    <label for="excludedDomains">Исключения (через запятую):</label>
+    <textarea id="excludedDomains" placeholder="gmail.com, docs.google.com"></textarea>
+  </section>
+
+  <button id="saveBtn">Сохранить</button>
+  <div id="savedMsg" class="saved-msg">Сохранено ✓</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
