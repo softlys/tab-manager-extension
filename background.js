@@ -111,14 +111,18 @@ async function checkInactiveTabs() {
   let closedCount = 0;
 
   for (const tab of tabs) {
-    if (tab.active || tab.pinned) continue;
+    if (tab.active || tab.pinned || tab.audible) continue;
     const hostname = getHostname(tab.url);
     if (!hostname) continue;
     if (settings.excludedDomains.includes(hostname)) continue;
 
-    const lastAccessed = data[`lastAccessed_${tab.id}`] || tab.lastAccessed || now;
+    const lastAccessed = Math.max(data[`lastAccessed_${tab.id}`] || 0, tab.lastAccessed || 0) || now;
     if (now - lastAccessed > thresholdMs) {
       try {
+        // The user may switch tabs while this batch is being processed.
+        const current = await chrome.tabs.get(tab.id);
+        if (current.active || current.pinned || current.audible || current.url !== tab.url) continue;
+        if (current.lastAccessed && now - current.lastAccessed <= thresholdMs) continue;
         await chrome.tabs.remove(tab.id);
         closedCount++;
       } catch (e) {
